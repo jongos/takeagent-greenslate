@@ -85,7 +85,7 @@ function assertTrustedSnapshot(snapshot) {
   }
 }
 
-const supportedProfiles = new Set([SYNTHETIC_TABULAR_PROFILE_ID, NATIVE_COA_PROFILE_ID]);
+const supportedProfiles = new Set([SYNTHETIC_TABULAR_PROFILE_ID, 'takeagent-mapped-greenslate-v1', NATIVE_COA_PROFILE_ID]);
 
 export function preview(report, access, now = new Date(), { verifiedSource } = {}) {
   if (report.source !== undefined) fail('Client-supplied source provenance is not trusted');
@@ -136,7 +136,7 @@ export function preview(report, access, now = new Date(), { verifiedSource } = {
   const fingerprint = fingerprintCanonical(snapshot);
   const profileWarnings = report.profile === NATIVE_COA_PROFILE_ID
     ? ['PROVISIONAL_NATIVE_PROFILE', 'NATIVE_LAYOUT_REQUIRES_USER_ATTESTATION', 'COSTS_ARE_NOT_FINANCING_EVIDENCE']
-    : ['SYNTHETIC_PROFILE_ONLY', 'COSTS_ARE_NOT_FINANCING_EVIDENCE'];
+    : [report.profile === SYNTHETIC_TABULAR_PROFILE_ID ? 'SYNTHETIC_PROFILE_ONLY' : 'USER_MAPPED_COLUMNS', 'COSTS_ARE_NOT_FINANCING_EVIDENCE'];
   return {
     ...snapshot,
     ...(report.profile === NATIVE_COA_PROFILE_ID ? {

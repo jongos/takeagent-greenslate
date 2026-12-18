@@ -135,3 +135,10 @@ test('compare rejects mismatched totals even when fingerprint is copied', () => 
   tampered.fingerprint = valid.fingerprint;
   assert.throws(() => compare(valid, tampered, access), /fingerprint mismatch|totals do not reconcile/);
 });
+
+test('mapped columns remain distinct from synthetic and provisional native data',()=>{
+ const mapped=run({...fixture(),profile:'takeagent-mapped-greenslate-v1'});
+ assert.ok(mapped.warnings.includes('USER_MAPPED_COLUMNS'));
+ assert.ok(run(fixture()).warnings.includes('SYNTHETIC_PROFILE_ONLY'));
+ assert.equal(mapped.totals.actuals,29000);
+});

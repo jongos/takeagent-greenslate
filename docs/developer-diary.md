@@ -59,3 +59,7 @@ Validation: `npm run lint`, `npm test`, and `npm audit --audit-level=moderate` p
 ## 2026-11-18 — Adopt the MediaHedge License
 
 Added the proprietary `LICENSE` (MediaHedge License v1.0), set `package.json` / lockfile `license` to `SEE LICENSE IN LICENSE`, and documented terms in the README. Third-party dependency license metadata in `package-lock.json` is unchanged. Validation: `npm run lint`, `npm test`, and `npm audit --audit-level=moderate` pass locally. No adapter or runtime code changes.
+
+## 2026-12-17 — Recognize mapped GreenSlate columns separately from synthetic fixtures
+
+Aligned offline validation with TakeAgent so ambiguous inputs cannot be mistaken for a verified report. Added synthetic regression coverage. All 80 tests passed locally. Live vendor access and native export certification were not tested. Publication is pending.
