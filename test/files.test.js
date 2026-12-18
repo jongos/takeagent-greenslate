@@ -16,6 +16,7 @@ test('CSV preserves quoted text and leading zero account codes', () => { const r
 test('CSV rejects duplicate headers, ragged records, malformed UTF8 and oversized data', () => { for (const buffer of [Buffer.from('x,x\n1,2'), Buffer.from('x,y\n1'), Buffer.from([0xff]), Buffer.alloc(limits.bytes + 1)]) assert.throws(() => previewCsv(buffer, fixture(), access, now)); });
 test('XLSX selected sheet reconciles, excludes unrelated sheet and preserves row provenance', async () => { const b = await xlsx(w => w.addWorksheet('Unrelated').addRow(['not selected'])); const p = await previewXlsx(b, fixture(), access, { sheetName: 'Cost report', now }); assert.equal(p.rows[0].sourceRow, 2); assert.equal(p.totals.actuals, 29000); });
 for (const [name, mutate] of [
+  ['hidden format', (w,s) => { s.getCell('B2').numFmt = ';;;'; }],
   ['hidden sheet', (w,s) => { s.state = 'hidden'; }],
   ['hidden row', (w,s) => { s.getRow(2).hidden = true; }],
   ['hidden column', (w,s) => { s.getColumn(2).hidden = true; }],

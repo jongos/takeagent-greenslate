@@ -5,6 +5,11 @@ import { moneyFields } from './adapter.js';
 import { buildTablePreview, limits } from './files.js';
 
 const reject = message => { throw new Error(message); };
+function hidesValues(format) {
+  return typeof format === 'string' && format.includes(';') &&
+    format.split(';').every(section => ['', '@', '""', "''"].includes(section.trim()));
+}
+
 function bounded(buffer) {
   if (!Buffer.isBuffer(buffer) || buffer.length === 0 || buffer.length > limits.bytes) reject('Input byte limit');
 }
@@ -62,7 +67,9 @@ export async function readXlsxTable(buffer, { sheetName, moneyHeaders = [] } = {
     const values = [];
     for (let col = 1; col <= sheet.columnCount; col++) {
       if (sheet.getColumn(col).hidden) reject('Hidden columns unsupported');
-      const value = row.getCell(col).value;
+      const cell = row.getCell(col);
+      if (hidesValues(cell.numFmt)) reject('Hidden cell format unsupported');
+      const value = cell.value;
       const header = records[0]?.[col - 1];
       if (value === null) values.push('');
       else if (typeof value === 'string') values.push(value);

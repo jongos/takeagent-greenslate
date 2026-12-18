@@ -63,3 +63,7 @@ Added the proprietary `LICENSE` (MediaHedge License v1.0), set `package.json` / 
 ## 2026-12-17 — Recognize mapped GreenSlate columns separately from synthetic fixtures
 
 Aligned offline validation with TakeAgent so ambiguous inputs cannot be mistaken for a verified report. Added synthetic regression coverage. All 80 tests passed locally. Live vendor access and native export certification were not tested. Publication is pending.
+
+## 2026-12-17 - Patch workbook dependencies and reject hidden number formats
+
+Updated the ExcelJS archive dependency overrides. The audit reports zero vulnerabilities and 81 synthetic tests passed. Reject hidden cell formats during selected-sheet review. Native certification remains unverified. Publication is pending.
